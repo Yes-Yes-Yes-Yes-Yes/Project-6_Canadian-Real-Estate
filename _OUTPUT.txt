@@ -1,0 +1,1180 @@
+BASE: BEGIN DATA CLEANING
+ * House-Price-Index: 105 ROWS WERE REMOVED DUE TO NULL VALUES!
+ * T-Bill: 4 ROWS WERE REMOVED DUE TO NULL VALUES!
+ * REIT-Index: 2 ROWS WERE REMOVED DUE TO NULL VALUES!
+ * financial_security: 2 ROWS WERE REMOVED DUE TO NULL VALUES!
+ * S&P_TSX-Composite: 1 ROWS WERE REMOVED DUE TO NULL VALUES!
+ * Mortgage-Rate: 2 ROWS WERE REMOVED DUE TO NULL VALUES!
+BASE: DATA CLEANING COMPLETE!
+
+
+SENSITIVITY_A: BEGIN DATA CLEANING
+ * House-Price-Index: 105 ROWS WERE REMOVED DUE TO NULL VALUES!
+ * T-Bill: 4 ROWS WERE REMOVED DUE TO NULL VALUES!
+ * REIT-Index: 2 ROWS WERE REMOVED DUE TO NULL VALUES!
+ * financial_security: 2 ROWS WERE REMOVED DUE TO NULL VALUES!
+ * S&P_TSX-Composite: 1 ROWS WERE REMOVED DUE TO NULL VALUES!
+ * Mortgage-Rate: 2 ROWS WERE REMOVED DUE TO NULL VALUES!
+SENSITIVITY_A: DATA CLEANING COMPLETE!
+
+
+SENSITIVITY_B: BEGIN DATA CLEANING
+ * House-Price-Index: 105 ROWS WERE REMOVED DUE TO NULL VALUES!
+ * T-Bill: 4 ROWS WERE REMOVED DUE TO NULL VALUES!
+ * REIT-Index: 2 ROWS WERE REMOVED DUE TO NULL VALUES!
+ * financial_security: 2 ROWS WERE REMOVED DUE TO NULL VALUES!
+ * S&P_TSX-Composite: 1 ROWS WERE REMOVED DUE TO NULL VALUES!
+ * Mortgage-Rate: 2 ROWS WERE REMOVED DUE TO NULL VALUES!
+SENSITIVITY_B: DATA CLEANING COMPLETE!
+
+
+SENSITIVITY_C: BEGIN DATA CLEANING
+ * House-Price-Index: 105 ROWS WERE REMOVED DUE TO NULL VALUES!
+ * T-Bill: 4 ROWS WERE REMOVED DUE TO NULL VALUES!
+ * REIT-Index: 2 ROWS WERE REMOVED DUE TO NULL VALUES!
+ * financial_security: 2 ROWS WERE REMOVED DUE TO NULL VALUES!
+ * S&P_TSX-Composite: 1 ROWS WERE REMOVED DUE TO NULL VALUES!
+ * Mortgage-Rate: 2 ROWS WERE REMOVED DUE TO NULL VALUES!
+SENSITIVITY_C: DATA CLEANING COMPLETE!
+
+
+BASE: BEGIN Q5 - ANALYZE HEDGES!
+ * New Date-Range: 
+    > Start Date: 2005-12-01
+    > End   Date: 2026-10-01
+
+ * Impact of Date-Alignmnt: 
+shape: (4, 4)
+┌──────────────────────────┬───────────┬──────────┬─────────┐
+│ LAZYFRAME | column       ┆ numBefore ┆ numAfter ┆ numDiff │
+│ ---                      ┆ ---       ┆ ---      ┆ ---     │
+│ str                      ┆ i64       ┆ i64      ┆ i64     │
+╞══════════════════════════╪═══════════╪══════════╪═════════╡
+│ CPI | Date               ┆ 1354      ┆ 251      ┆ 1103    │
+│ T-BILL | Date            ┆ 775       ┆ 251      ┆ 524     │
+│ HOUSE-PRICE-INDEX | Date ┆ 332       ┆ 251      ┆ 81      │
+│ REAL-RETURN-BOND | Date  ┆ 253       ┆ 251      ┆ 2       │
+└──────────────────────────┴───────────┴──────────┴─────────┘
+
+    * INDEX VS. CPI
+        - CPI Correlation: 0.24549302405376006
+        - housePrice Mean: 0.004246278234041616, cpi Mean: 0.0018482409338860788
+
+    * T-BILL VS. CPI
+        - CPI Correlation: -0.010619580320881086
+        - tBill Mean:      0.0014541999999999997, cpi Mean: 0.0018482409338860788
+
+    * REAL-RETURN VS. CPI
+        - CPI Correlation: -0.047141074840537533
+        - realReturn Mean: 0.002888180786641131, cpi Mean: 0.0018482409338860788
+BASE: COMPLETED Q5 - ANALYZE HEDGES!
+
+
+
+
+
+BASE: BEGIN Q6 - CHECK APPRAISAL BIAS!
+ * New Date-Range: 
+    > Start Date: 2002-10-01
+    > End   Date: 2026-10-01
+
+ * Impact of Date-Alignmnt: 
+shape: (4, 4)
+┌──────────────────────────┬───────────┬──────────┬─────────┐
+│ LAZYFRAME | column       ┆ numBefore ┆ numAfter ┆ numDiff │
+│ ---                      ┆ ---       ┆ ---      ┆ ---     │
+│ str                      ┆ i64       ┆ i64      ┆ i64     │
+╞══════════════════════════╪═══════════╪══════════╪═════════╡
+│ T-BILL | Date            ┆ 775       ┆ 289      ┆ 486     │
+│ S&P_TSX-COMPOSITE | Date ┆ 538       ┆ 289      ┆ 249     │
+│ HOUSE-PRICE-INDEX | Date ┆ 332       ┆ 289      ┆ 43      │
+│ REIT-INDEX | Date        ┆ 289       ┆ 289      ┆ 0       │
+└──────────────────────────┴───────────┴──────────┴─────────┘
+
+    * AUTOCORRELATION CALCULATIONS:
+shape: (22, 2)
+┌───────────────────────────┬───────────────────────┐
+│ Columns                   ┆ Autocorrelation       │
+│ ---                       ┆ ---                   │
+│ str                       ┆ f64                   │
+╞═══════════════════════════╪═══════════════════════╡
+│ Index - [AutoCorr: 1 Mo]  ┆ 0.5374417810953815    │
+│ Index - [AutoCorr: 2 Mo]  ┆ 0.3817573903603308    │
+│ Index - [AutoCorr: 3 Mo]  ┆ 0.10766451096916109   │
+│ Index - [AutoCorr: 4 Mo]  ┆ -0.05982568970524502  │
+│ Index - [AutoCorr: 5 Mo]  ┆ -0.180956728905375    │
+│ Index - [AutoCorr: 6 Mo]  ┆ -0.2422499558743935   │
+│ Index - [AutoCorr: 7 Mo]  ┆ -0.17958961967540293  │
+│ Index - [AutoCorr: 8 Mo]  ┆ -0.10865324106015725  │
+│ Index - [AutoCorr: 9 Mo]  ┆ -0.0167980482302511   │
+│ Index - [AutoCorr: 10 Mo] ┆ 0.16039421462581563   │
+│ Index - [AutoCorr: 11 Mo] ┆ 0.26670374314121276   │
+│ REIT - [AutoCorr: 1 Mo]   ┆ 0.11020167053767298   │
+│ REIT - [AutoCorr: 2 Mo]   ┆ 0.008000073665315768  │
+│ REIT - [AutoCorr: 3 Mo]   ┆ 0.04433522905567543   │
+│ REIT - [AutoCorr: 4 Mo]   ┆ 0.020853187177041096  │
+│ REIT - [AutoCorr: 5 Mo]   ┆ 0.011093697364189982  │
+│ REIT - [AutoCorr: 6 Mo]   ┆ -0.06381592760564622  │
+│ REIT - [AutoCorr: 7 Mo]   ┆ -0.0250823300501478   │
+│ REIT - [AutoCorr: 8 Mo]   ┆ -0.017511874412772032 │
+│ REIT - [AutoCorr: 9 Mo]   ┆ -0.027386646524725142 │
+│ REIT - [AutoCorr: 10 Mo]  ┆ -0.07288227200797387  │
+│ REIT - [AutoCorr: 11 Mo]  ┆ -0.001604237776772193 │
+└───────────────────────────┴───────────────────────┘
+
+        - housePrice Vol: 0.010298623650919266, reit Vol: 0.04464904546918862
+
+    * SHARPE & CORRELATION:
+        - Index Sharpe-Ratio:    0.28355749394585206, Index Smoothed Sharpe-Ratio:    0.3378652243412848,    REIT Sharpe-Ratio:    0.13524098862435158
+        - Index TSX Correlation: 0.06174320555487538, Index Smoothed TSX Correlation: -0.001107350007058613, REIT TSX Correlation: 0.6836787640259593
+BASE: COMPLETED Q6 - CHECK APPRAISAL BIAS!
+
+
+
+
+
+BASE: BEGIN Q7 - ANALYZE FACTOR EXPOSURES!
+ * New Date-Range: 
+    > Start Date: 2017-01-01
+    > End   Date: 2026-10-01
+
+ * Impact of Date-Alignmnt: 
+shape: (5, 4)
+┌──────────────────────────┬───────────┬──────────┬─────────┐
+│ LAZYFRAME | column       ┆ numBefore ┆ numAfter ┆ numDiff │
+│ ---                      ┆ ---       ┆ ---      ┆ ---     │
+│ str                      ┆ i64       ┆ i64      ┆ i64     │
+╞══════════════════════════╪═══════════╪══════════╪═════════╡
+│ T-BILL | Date            ┆ 775       ┆ 118      ┆ 657     │
+│ S&P_TSX-COMPOSITE | Date ┆ 538       ┆ 118      ┆ 420     │
+│ HOUSE-PRICE-INDEX | Date ┆ 332       ┆ 118      ┆ 214     │
+│ REIT-INDEX | Date        ┆ 289       ┆ 118      ┆ 171     │
+│ TENYEARTREASURY | Date   ┆ 119       ┆ 118      ┆ 1       │
+└──────────────────────────┴───────────┴──────────┴─────────┘
+
+     * INDEX REGRESSION:
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:     Index_excessReturn   R-squared:                       0.027
+Model:                            OLS   Adj. R-squared:                  0.010
+Method:                 Least Squares   F-statistic:                     1.627
+Date:                Sat, 05 Dec 2026   Prob (F-statistic):              0.201
+Time:                        13:46:28   Log-Likelihood:                 350.67
+No. Observations:                 117   AIC:                            -695.3
+Df Residuals:                     114   BIC:                            -687.1
+Df Model:                           2                                         
+Covariance Type:                  HAC                                         
+=============================================================================================
+                                coef    std err          t      P>|t|      [0.025      0.975]
+---------------------------------------------------------------------------------------------
+const                         0.0012      0.002      0.660      0.511      -0.002       0.005
+tsxComposite_excessReturn     0.0204      0.027      0.766      0.445      -0.032       0.073
+tenYearTreasury               0.8769      0.502      1.747      0.083      -0.118       1.871
+==============================================================================
+Omnibus:                        0.789   Durbin-Watson:                   0.551
+Prob(Omnibus):                  0.674   Jarque-Bera (JB):                0.639
+Skew:                           0.181   Prob(JB):                        0.726
+Kurtosis:                       2.996   Cond. No.                         441.
+==============================================================================
+
+Notes:
+[1] Standard Errors are heteroscedasticity and autocorrelation robust (HAC) using 3 lags and without small sample correction
+ Tracking-Error: 0.01223901649926907, Info-Ratio: 0.09713188465433199
+
+
+     * REIT REGRESSION:
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:      REIT_excessReturn   R-squared:                       0.616
+Model:                            OLS   Adj. R-squared:                  0.609
+Method:                 Least Squares   F-statistic:                     61.85
+Date:                Sat, 05 Dec 2026   Prob (F-statistic):           6.47e-19
+Time:                        13:46:28   Log-Likelihood:                 241.26
+No. Observations:                 117   AIC:                            -476.5
+Df Residuals:                     114   BIC:                            -468.2
+Df Model:                           2                                         
+Covariance Type:                  HAC                                         
+=============================================================================================
+                                coef    std err          t      P>|t|      [0.025      0.975]
+---------------------------------------------------------------------------------------------
+const                        -0.0044      0.004     -1.245      0.216      -0.011       0.003
+tsxComposite_excessReturn     0.9761      0.131      7.471      0.000       0.717       1.235
+tenYearTreasury              -2.4084      1.655     -1.455      0.148      -5.687       0.870
+==============================================================================
+Omnibus:                       11.371   Durbin-Watson:                   1.835
+Prob(Omnibus):                  0.003   Jarque-Bera (JB):               12.217
+Skew:                          -0.645   Prob(JB):                      0.00222
+Kurtosis:                       3.918   Cond. No.                         441.
+==============================================================================
+
+Notes:
+[1] Standard Errors are heteroscedasticity and autocorrelation robust (HAC) using 3 lags and without small sample correction
+ Tracking-Error: 0.031179340613975353, Info-Ratio: -0.14101865981516026
+
+
+BASE: COMPLETED Q7 - ANALYZE FACTOR EXPOSURES!
+
+
+
+
+
+BASE: BEGIN Q8 - ANALYZE EQUITY LIFECYCLE!
+shape: (30, 3)
+┌────────────┬────────────────────┬──────────────────────┐
+│ Date       ┆ Age-Group          ┆ Total_Housing-Equity │
+│ ---        ┆ ---                ┆ ---                  │
+│ date       ┆ str                ┆ f64                  │
+╞════════════╪════════════════════╪══════════════════════╡
+│ 1999-01-01 ┆ 35 to 44 years     ┆ 281411               │
+│ 1999-01-01 ┆ 45 to 54 years     ┆ 343615               │
+│ 1999-01-01 ┆ 55 to 64 years     ┆ 247948               │
+│ 1999-01-01 ┆ 65 years and older ┆ 338382               │
+│ 1999-01-01 ┆ Under 35 years     ┆ 119350               │
+│ 2005-01-01 ┆ 35 to 44 years     ┆ 420549               │
+│ 2005-01-01 ┆ 45 to 54 years     ┆ 527767               │
+│ 2005-01-01 ┆ 55 to 64 years     ┆ 433957               │
+│ 2005-01-01 ┆ 65 years and older ┆ 518354               │
+│ 2005-01-01 ┆ Under 35 years     ┆ 145471               │
+│ 2012-01-01 ┆ 35 to 44 years     ┆ 500280               │
+│ 2012-01-01 ┆ 45 to 54 years     ┆ 784406               │
+│ 2012-01-01 ┆ 55 to 64 years     ┆ 770885               │
+│ 2012-01-01 ┆ 65 years and older ┆ 854970               │
+│ 2012-01-01 ┆ Under 35 years     ┆ 230510               │
+│ 2016-01-01 ┆ 35 to 44 years     ┆ 538418               │
+│ 2016-01-01 ┆ 45 to 54 years     ┆ 926606               │
+│ 2016-01-01 ┆ 55 to 64 years     ┆ 1019823              │
+│ 2016-01-01 ┆ 65 years and older ┆ 1180502              │
+│ 2016-01-01 ┆ Under 35 years     ┆ 272097               │
+│ 2019-01-01 ┆ 35 to 44 years     ┆ 576963               │
+│ 2019-01-01 ┆ 45 to 54 years     ┆ 921941               │
+│ 2019-01-01 ┆ 55 to 64 years     ┆ 1099165              │
+│ 2019-01-01 ┆ 65 years and older ┆ 1436916              │
+│ 2019-01-01 ┆ Under 35 years     ┆ 330204               │
+│ 2023-01-01 ┆ 35 to 44 years     ┆ 845569               │
+│ 2023-01-01 ┆ 45 to 54 years     ┆ 1097555              │
+│ 2023-01-01 ┆ 55 to 64 years     ┆ 1359715              │
+│ 2023-01-01 ┆ 65 years and older ┆ 1937974              │
+│ 2023-01-01 ┆ Under 35 years     ┆ 550310               │
+└────────────┴────────────────────┴──────────────────────┘
+
+BASE: COMPLETED Q8 - ANALYZE EQUITY LIFECYCLE!
+
+
+
+
+
+BASE: BEGIN Q9 - ANALYZE GROWTH!
+ * New Date-Range: 
+    > Start Date: 2001-01-01
+    > End   Date: 2026-09-01
+
+ * Impact of Date-Alignmnt: 
+shape: (3, 4)
+┌────────────────────────────────┬───────────┬──────────┬─────────┐
+│ LAZYFRAME | column             ┆ numBefore ┆ numAfter ┆ numDiff │
+│ ---                            ┆ ---       ┆ ---      ┆ ---     │
+│ str                            ┆ i64       ┆ i64      ┆ i64     │
+╞════════════════════════════════╪═══════════╪══════════╪═════════╡
+│ S&P_TSX-COMPOSITE | Date       ┆ 538       ┆ 309      ┆ 229     │
+│ HOUSE-PRICE-INDEX | Date       ┆ 332       ┆ 309      ┆ 23      │
+│ AVERAGE-WEEKLY-EARNINGS | Date ┆ 309       ┆ 309      ┆ 0       │
+└────────────────────────────────┴───────────┴──────────┴─────────┘
+
+     * housePrice-weeklyEarnings Correlation: -0.03643051673780513
+     * housePrice-tsxComposite   Correlation: 0.03510137377125468
+BASE: COMPLETED Q9 - ANALYZE GROWTH!
+
+
+
+
+
+BASE: BEGIN Q9 - ANALYZE LEVERAGE!
+ * New Date-Range: 
+    > Start Date: 2002-10-01
+    > End   Date: 2026-10-01
+
+ * Impact of Date-Alignmnt: 
+shape: (4, 4)
+┌──────────────────────────┬───────────┬──────────┬─────────┐
+│ LAZYFRAME | column       ┆ numBefore ┆ numAfter ┆ numDiff │
+│ ---                      ┆ ---       ┆ ---      ┆ ---     │
+│ str                      ┆ i64       ┆ i64      ┆ i64     │
+╞══════════════════════════╪═══════════╪══════════╪═════════╡
+│ MORTGAGE-RATE | Date     ┆ 910       ┆ 289      ┆ 621     │
+│ T-BILL | Date            ┆ 775       ┆ 289      ┆ 486     │
+│ HOUSE-PRICE-INDEX | Date ┆ 332       ┆ 289      ┆ 43      │
+│ REIT-INDEX | Date        ┆ 289       ┆ 289      ┆ 0       │
+└──────────────────────────┴───────────┴──────────┴─────────┘
+
+shape: (3, 4)
+┌───────────────┬──────────────────────┬──────────────────────┬─────────────────────┐
+│ Asset         ┆ Mean                 ┆ Volatility           ┆ Sharpe-Ratio        │
+│ ---           ┆ ---                  ┆ ---                  ┆ ---                 │
+│ str           ┆ f64                  ┆ f64                  ┆ f64                 │
+╞═══════════════╪══════════════════════╪══════════════════════╪═════════════════════╡
+│ Index         ┆ 0.004532069380556069 ┆ 0.010298623650919268 ┆ 0.28355749394585206 │
+│ Index_Levered ┆ 0.006555069201569227 ┆ 0.05216807721378661  ┆ 0.0955727793454895  │
+│ REIT          ┆ 0.007600182002691636 ┆ 0.04464904546918862  ┆ 0.13524098862435158 │
+└───────────────┴──────────────────────┴──────────────────────┴─────────────────────┘
+
+BASE: COMPLETED - ANALYZE LEVERAGE!
+
+
+
+
+
+SENSITIVITY_A: BEGIN Q5 - ANALYZE HEDGES!
+ * New Date-Range: 
+    > Start Date: 2005-12-01
+    > End   Date: 2020-12-01
+
+ * Impact of Date-Alignmnt: 
+shape: (4, 4)
+┌──────────────────────────┬───────────┬──────────┬─────────┐
+│ LAZYFRAME | column       ┆ numBefore ┆ numAfter ┆ numDiff │
+│ ---                      ┆ ---       ┆ ---      ┆ ---     │
+│ str                      ┆ i64       ┆ i64      ┆ i64     │
+╞══════════════════════════╪═══════════╪══════════╪═════════╡
+│ CPI | Date               ┆ 1284      ┆ 181      ┆ 1103    │
+│ T-BILL | Date            ┆ 704       ┆ 181      ┆ 523     │
+│ HOUSE-PRICE-INDEX | Date ┆ 262       ┆ 181      ┆ 81      │
+│ REAL-RETURN-BOND | Date  ┆ 181       ┆ 181      ┆ 0       │
+└──────────────────────────┴───────────┴──────────┴─────────┘
+
+    * INDEX VS. CPI
+        - CPI Correlation: 0.1332122103737943
+        - housePrice Mean: 0.0049817060362191395, cpi Mean: 0.00136609561932566
+
+    * T-BILL VS. CPI
+        - CPI Correlation: 0.025348011040298657
+        - tBill Mean:      0.0011433796296296296, cpi Mean: 0.00136609561932566
+
+    * REAL-RETURN VS. CPI
+        - CPI Correlation: 0.04776678315039758
+        - realReturn Mean: 0.004032824539700391, cpi Mean: 0.00136609561932566
+SENSITIVITY_A: COMPLETED Q5 - ANALYZE HEDGES!
+
+
+
+
+
+SENSITIVITY_A: BEGIN Q6 - CHECK APPRAISAL BIAS!
+ * New Date-Range: 
+    > Start Date: 2002-10-01
+    > End   Date: 2020-12-01
+
+ * Impact of Date-Alignmnt: 
+shape: (4, 4)
+┌──────────────────────────┬───────────┬──────────┬─────────┐
+│ LAZYFRAME | column       ┆ numBefore ┆ numAfter ┆ numDiff │
+│ ---                      ┆ ---       ┆ ---      ┆ ---     │
+│ str                      ┆ i64       ┆ i64      ┆ i64     │
+╞══════════════════════════╪═══════════╪══════════╪═════════╡
+│ T-BILL | Date            ┆ 704       ┆ 219      ┆ 485     │
+│ S&P_TSX-COMPOSITE | Date ┆ 468       ┆ 219      ┆ 249     │
+│ HOUSE-PRICE-INDEX | Date ┆ 262       ┆ 219      ┆ 43      │
+│ REIT-INDEX | Date        ┆ 219       ┆ 219      ┆ 0       │
+└──────────────────────────┴───────────┴──────────┴─────────┘
+
+    * AUTOCORRELATION CALCULATIONS:
+shape: (22, 2)
+┌───────────────────────────┬───────────────────────┐
+│ Columns                   ┆ Autocorrelation       │
+│ ---                       ┆ ---                   │
+│ str                       ┆ f64                   │
+╞═══════════════════════════╪═══════════════════════╡
+│ Index - [AutoCorr: 1 Mo]  ┆ 0.36525400900146104   │
+│ Index - [AutoCorr: 2 Mo]  ┆ 0.3021630385878093    │
+│ Index - [AutoCorr: 3 Mo]  ┆ 0.04183752473690442   │
+│ Index - [AutoCorr: 4 Mo]  ┆ -0.06943763751023312  │
+│ Index - [AutoCorr: 5 Mo]  ┆ -0.15566913558317239  │
+│ Index - [AutoCorr: 6 Mo]  ┆ -0.22561339673597225  │
+│ Index - [AutoCorr: 7 Mo]  ┆ -0.18491444818611258  │
+│ Index - [AutoCorr: 8 Mo]  ┆ -0.15862192498100297  │
+│ Index - [AutoCorr: 9 Mo]  ┆ -0.08279581500505864  │
+│ Index - [AutoCorr: 10 Mo] ┆ 0.13801812031489966   │
+│ Index - [AutoCorr: 11 Mo] ┆ 0.22567017014451152   │
+│ REIT - [AutoCorr: 1 Mo]   ┆ 0.1527545211367022    │
+│ REIT - [AutoCorr: 2 Mo]   ┆ 0.017671807478626816  │
+│ REIT - [AutoCorr: 3 Mo]   ┆ 0.06386570584422845   │
+│ REIT - [AutoCorr: 4 Mo]   ┆ 0.06800040079572671   │
+│ REIT - [AutoCorr: 5 Mo]   ┆ 0.03626943121128806   │
+│ REIT - [AutoCorr: 6 Mo]   ┆ -0.09255789887315193  │
+│ REIT - [AutoCorr: 7 Mo]   ┆ -0.017858993848512472 │
+│ REIT - [AutoCorr: 8 Mo]   ┆ -0.07465866700393575  │
+│ REIT - [AutoCorr: 9 Mo]   ┆ -0.03642150062748523  │
+│ REIT - [AutoCorr: 10 Mo]  ┆ -0.07582738009783749  │
+│ REIT - [AutoCorr: 11 Mo]  ┆ -0.013696420586627435 │
+└───────────────────────────┴───────────────────────┘
+
+        - housePrice Vol: 0.009053309384838573, reit Vol: 0.043956896881198866
+
+    * SHARPE & CORRELATION:
+        - Index Sharpe-Ratio:    0.43173139717368525, Index Smoothed Sharpe-Ratio:    0.557361789227953,    REIT Sharpe-Ratio:    0.16401863684605533
+        - Index TSX Correlation: 0.09927446411611983, Index Smoothed TSX Correlation: 0.07652244832655702, REIT TSX Correlation: 0.672865334167972
+SENSITIVITY_A: COMPLETED Q6 - CHECK APPRAISAL BIAS!
+
+
+
+
+
+SENSITIVITY_A: BEGIN Q7 - ANALYZE FACTOR EXPOSURES!
+ * New Date-Range: 
+    > Start Date: 2017-01-01
+    > End   Date: 2020-12-01
+
+ * Impact of Date-Alignmnt: 
+shape: (5, 4)
+┌──────────────────────────┬───────────┬──────────┬─────────┐
+│ LAZYFRAME | column       ┆ numBefore ┆ numAfter ┆ numDiff │
+│ ---                      ┆ ---       ┆ ---      ┆ ---     │
+│ str                      ┆ i64       ┆ i64      ┆ i64     │
+╞══════════════════════════╪═══════════╪══════════╪═════════╡
+│ T-BILL | Date            ┆ 704       ┆ 48       ┆ 656     │
+│ S&P_TSX-COMPOSITE | Date ┆ 468       ┆ 48       ┆ 420     │
+│ HOUSE-PRICE-INDEX | Date ┆ 262       ┆ 48       ┆ 214     │
+│ REIT-INDEX | Date        ┆ 219       ┆ 48       ┆ 171     │
+│ TENYEARTREASURY | Date   ┆ 48        ┆ 48       ┆ 0       │
+└──────────────────────────┴───────────┴──────────┴─────────┘
+
+     * INDEX REGRESSION:
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:     Index_excessReturn   R-squared:                       0.003
+Model:                            OLS   Adj. R-squared:                 -0.042
+Method:                 Least Squares   F-statistic:                    0.1430
+Date:                Sat, 05 Dec 2026   Prob (F-statistic):              0.867
+Time:                        13:46:29   Log-Likelihood:                 153.81
+No. Observations:                  47   AIC:                            -301.6
+Df Residuals:                      44   BIC:                            -296.1
+Df Model:                           2                                         
+Covariance Type:                  HAC                                         
+=============================================================================================
+                                coef    std err          t      P>|t|      [0.025      0.975]
+---------------------------------------------------------------------------------------------
+const                         0.0036      0.002      1.931      0.060      -0.000       0.007
+tsxComposite_excessReturn     0.0115      0.025      0.463      0.645      -0.039       0.062
+tenYearTreasury              -0.0220      0.666     -0.033      0.974      -1.364       1.320
+==============================================================================
+Omnibus:                        1.519   Durbin-Watson:                   1.029
+Prob(Omnibus):                  0.468   Jarque-Bera (JB):                1.376
+Skew:                           0.403   Prob(JB):                        0.503
+Kurtosis:                       2.768   Cond. No.                         565.
+==============================================================================
+
+Notes:
+[1] Standard Errors are heteroscedasticity and autocorrelation robust (HAC) using 3 lags and without small sample correction
+ Tracking-Error: 0.009480797261650563, Info-Ratio: 0.37591228053099235
+
+
+     * REIT REGRESSION:
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:      REIT_excessReturn   R-squared:                       0.676
+Model:                            OLS   Adj. R-squared:                  0.662
+Method:                 Least Squares   F-statistic:                     24.47
+Date:                Sat, 05 Dec 2026   Prob (F-statistic):           7.16e-08
+Time:                        13:46:29   Log-Likelihood:                 97.292
+No. Observations:                  47   AIC:                            -188.6
+Df Residuals:                      44   BIC:                            -183.0
+Df Model:                           2                                         
+Covariance Type:                  HAC                                         
+=============================================================================================
+                                coef    std err          t      P>|t|      [0.025      0.975]
+---------------------------------------------------------------------------------------------
+const                        -0.0004      0.005     -0.084      0.933      -0.010       0.009
+tsxComposite_excessReturn     1.0332      0.172      6.008      0.000       0.687       1.380
+tenYearTreasury              -1.6009      2.812     -0.569      0.572      -7.269       4.067
+==============================================================================
+Omnibus:                        7.368   Durbin-Watson:                   1.942
+Prob(Omnibus):                  0.025   Jarque-Bera (JB):                6.469
+Skew:                          -0.709   Prob(JB):                       0.0394
+Kurtosis:                       4.136   Cond. No.                         565.
+==============================================================================
+
+Notes:
+[1] Standard Errors are heteroscedasticity and autocorrelation robust (HAC) using 3 lags and without small sample correction
+ Tracking-Error: 0.0315559232577139, Info-Ratio: -0.012917210667137944
+
+
+SENSITIVITY_A: COMPLETED Q7 - ANALYZE FACTOR EXPOSURES!
+
+
+
+
+
+SENSITIVITY_A: BEGIN Q8 - ANALYZE EQUITY LIFECYCLE!
+shape: (30, 3)
+┌────────────┬────────────────────┬──────────────────────┐
+│ Date       ┆ Age-Group          ┆ Total_Housing-Equity │
+│ ---        ┆ ---                ┆ ---                  │
+│ date       ┆ str                ┆ f64                  │
+╞════════════╪════════════════════╪══════════════════════╡
+│ 1999-01-01 ┆ 35 to 44 years     ┆ 281411               │
+│ 1999-01-01 ┆ 45 to 54 years     ┆ 343615               │
+│ 1999-01-01 ┆ 55 to 64 years     ┆ 247948               │
+│ 1999-01-01 ┆ 65 years and older ┆ 338382               │
+│ 1999-01-01 ┆ Under 35 years     ┆ 119350               │
+│ 2005-01-01 ┆ 35 to 44 years     ┆ 420549               │
+│ 2005-01-01 ┆ 45 to 54 years     ┆ 527767               │
+│ 2005-01-01 ┆ 55 to 64 years     ┆ 433957               │
+│ 2005-01-01 ┆ 65 years and older ┆ 518354               │
+│ 2005-01-01 ┆ Under 35 years     ┆ 145471               │
+│ 2012-01-01 ┆ 35 to 44 years     ┆ 500280               │
+│ 2012-01-01 ┆ 45 to 54 years     ┆ 784406               │
+│ 2012-01-01 ┆ 55 to 64 years     ┆ 770885               │
+│ 2012-01-01 ┆ 65 years and older ┆ 854970               │
+│ 2012-01-01 ┆ Under 35 years     ┆ 230510               │
+│ 2016-01-01 ┆ 35 to 44 years     ┆ 538418               │
+│ 2016-01-01 ┆ 45 to 54 years     ┆ 926606               │
+│ 2016-01-01 ┆ 55 to 64 years     ┆ 1019823              │
+│ 2016-01-01 ┆ 65 years and older ┆ 1180502              │
+│ 2016-01-01 ┆ Under 35 years     ┆ 272097               │
+│ 2019-01-01 ┆ 35 to 44 years     ┆ 576963               │
+│ 2019-01-01 ┆ 45 to 54 years     ┆ 921941               │
+│ 2019-01-01 ┆ 55 to 64 years     ┆ 1099165              │
+│ 2019-01-01 ┆ 65 years and older ┆ 1436916              │
+│ 2019-01-01 ┆ Under 35 years     ┆ 330204               │
+│ 2023-01-01 ┆ 35 to 44 years     ┆ 845569               │
+│ 2023-01-01 ┆ 45 to 54 years     ┆ 1097555              │
+│ 2023-01-01 ┆ 55 to 64 years     ┆ 1359715              │
+│ 2023-01-01 ┆ 65 years and older ┆ 1937974              │
+│ 2023-01-01 ┆ Under 35 years     ┆ 550310               │
+└────────────┴────────────────────┴──────────────────────┘
+
+SENSITIVITY_A: COMPLETED Q8 - ANALYZE EQUITY LIFECYCLE!
+
+
+
+
+
+SENSITIVITY_A: BEGIN Q9 - ANALYZE GROWTH!
+ * New Date-Range: 
+    > Start Date: 2001-01-01
+    > End   Date: 2020-12-01
+
+ * Impact of Date-Alignmnt: 
+shape: (3, 4)
+┌────────────────────────────────┬───────────┬──────────┬─────────┐
+│ LAZYFRAME | column             ┆ numBefore ┆ numAfter ┆ numDiff │
+│ ---                            ┆ ---       ┆ ---      ┆ ---     │
+│ str                            ┆ i64       ┆ i64      ┆ i64     │
+╞════════════════════════════════╪═══════════╪══════════╪═════════╡
+│ S&P_TSX-COMPOSITE | Date       ┆ 468       ┆ 240      ┆ 228     │
+│ HOUSE-PRICE-INDEX | Date       ┆ 262       ┆ 240      ┆ 22      │
+│ AVERAGE-WEEKLY-EARNINGS | Date ┆ 240       ┆ 240      ┆ 0       │
+└────────────────────────────────┴───────────┴──────────┴─────────┘
+
+     * housePrice-weeklyEarnings Correlation: -0.04066351364439414
+     * housePrice-tsxComposite   Correlation: 0.07664894813915892
+SENSITIVITY_A: COMPLETED Q9 - ANALYZE GROWTH!
+
+
+
+
+
+SENSITIVITY_A: BEGIN Q9 - ANALYZE LEVERAGE!
+ * New Date-Range: 
+    > Start Date: 2002-10-01
+    > End   Date: 2020-12-01
+
+ * Impact of Date-Alignmnt: 
+shape: (4, 4)
+┌──────────────────────────┬───────────┬──────────┬─────────┐
+│ LAZYFRAME | column       ┆ numBefore ┆ numAfter ┆ numDiff │
+│ ---                      ┆ ---       ┆ ---      ┆ ---     │
+│ str                      ┆ i64       ┆ i64      ┆ i64     │
+╞══════════════════════════╪═══════════╪══════════╪═════════╡
+│ MORTGAGE-RATE | Date     ┆ 840       ┆ 219      ┆ 621     │
+│ T-BILL | Date            ┆ 704       ┆ 219      ┆ 485     │
+│ HOUSE-PRICE-INDEX | Date ┆ 262       ┆ 219      ┆ 43      │
+│ REIT-INDEX | Date        ┆ 219       ┆ 219      ┆ 0       │
+└──────────────────────────┴───────────┴──────────┴─────────┘
+
+shape: (3, 4)
+┌───────────────┬──────────────────────┬──────────────────────┬─────────────────────┐
+│ Asset         ┆ Mean                 ┆ Volatility           ┆ Sharpe-Ratio        │
+│ ---           ┆ ---                  ┆ ---                  ┆ ---                 │
+│ str           ┆ f64                  ┆ f64                  ┆ f64                 │
+╞═══════════════╪══════════════════════╪══════════════════════╪═════════════════════╡
+│ Index         ┆ 0.005231071144996279 ┆ 0.009053309384838575 ┆ 0.43173139717368514 │
+│ Index_Levered ┆ 0.01019494583364703  ┆ 0.04548964422840737  ┆ 0.19502454689468265 │
+│ REIT          ┆ 0.008543683101304565 ┆ 0.043956896881198866 ┆ 0.16401863684605533 │
+└───────────────┴──────────────────────┴──────────────────────┴─────────────────────┘
+
+SENSITIVITY_A: COMPLETED - ANALYZE LEVERAGE!
+
+
+
+
+
+SENSITIVITY_B: BEGIN Q5 - ANALYZE HEDGES!
+ * New Date-Range: 
+    > Start Date: 2021-01-01
+    > End   Date: 2023-12-01
+
+ * Impact of Date-Alignmnt: 
+shape: (4, 4)
+┌──────────────────────────┬───────────┬──────────┬─────────┐
+│ LAZYFRAME | column       ┆ numBefore ┆ numAfter ┆ numDiff │
+│ ---                      ┆ ---       ┆ ---      ┆ ---     │
+│ str                      ┆ i64       ┆ i64      ┆ i64     │
+╞══════════════════════════╪═══════════╪══════════╪═════════╡
+│ HOUSE-PRICE-INDEX | Date ┆ 36        ┆ 36       ┆ 0       │
+│ CPI | Date               ┆ 36        ┆ 36       ┆ 0       │
+│ T-BILL | Date            ┆ 36        ┆ 36       ┆ 0       │
+│ REAL-RETURN-BOND | Date  ┆ 36        ┆ 36       ┆ 0       │
+└──────────────────────────┴───────────┴──────────┴─────────┘
+
+    * INDEX VS. CPI
+        - CPI Correlation: 0.5504954308653878
+        - housePrice Mean: 0.005204613496743056, cpi Mean: 0.0038964745643592473
+
+    * T-BILL VS. CPI
+        - CPI Correlation: -0.3805056736189265
+        - tBill Mean:      0.0019371428571428571, cpi Mean: 0.0038964745643592473
+
+    * REAL-RETURN VS. CPI
+        - CPI Correlation: -0.3207960360494785
+        - realReturn Mean: -0.0017336834081352673, cpi Mean: 0.0038964745643592473
+SENSITIVITY_B: COMPLETED Q5 - ANALYZE HEDGES!
+
+
+
+
+
+SENSITIVITY_B: BEGIN Q6 - CHECK APPRAISAL BIAS!
+ * New Date-Range: 
+    > Start Date: 2021-01-01
+    > End   Date: 2023-12-01
+
+ * Impact of Date-Alignmnt: 
+shape: (4, 4)
+┌──────────────────────────┬───────────┬──────────┬─────────┐
+│ LAZYFRAME | column       ┆ numBefore ┆ numAfter ┆ numDiff │
+│ ---                      ┆ ---       ┆ ---      ┆ ---     │
+│ str                      ┆ i64       ┆ i64      ┆ i64     │
+╞══════════════════════════╪═══════════╪══════════╪═════════╡
+│ HOUSE-PRICE-INDEX | Date ┆ 36        ┆ 36       ┆ 0       │
+│ T-BILL | Date            ┆ 36        ┆ 36       ┆ 0       │
+│ REIT-INDEX | Date        ┆ 36        ┆ 36       ┆ 0       │
+│ S&P_TSX-COMPOSITE | Date ┆ 36        ┆ 36       ┆ 0       │
+└──────────────────────────┴───────────┴──────────┴─────────┘
+
+    * AUTOCORRELATION CALCULATIONS:
+shape: (22, 2)
+┌───────────────────────────┬───────────────────────┐
+│ Columns                   ┆ Autocorrelation       │
+│ ---                       ┆ ---                   │
+│ str                       ┆ f64                   │
+╞═══════════════════════════╪═══════════════════════╡
+│ Index - [AutoCorr: 1 Mo]  ┆ 0.8082970926597264    │
+│ Index - [AutoCorr: 2 Mo]  ┆ 0.5347631547330335    │
+│ Index - [AutoCorr: 3 Mo]  ┆ 0.19976118256400802   │
+│ Index - [AutoCorr: 4 Mo]  ┆ -0.12080926122848067  │
+│ Index - [AutoCorr: 5 Mo]  ┆ -0.3440505786439556   │
+│ Index - [AutoCorr: 6 Mo]  ┆ -0.40367768038271934  │
+│ Index - [AutoCorr: 7 Mo]  ┆ -0.3895359376223499   │
+│ Index - [AutoCorr: 8 Mo]  ┆ -0.29827443498507694  │
+│ Index - [AutoCorr: 9 Mo]  ┆ -0.15572206048037132  │
+│ Index - [AutoCorr: 10 Mo] ┆ 0.017390685254662856  │
+│ Index - [AutoCorr: 11 Mo] ┆ 0.21889012976365144   │
+│ REIT - [AutoCorr: 1 Mo]   ┆ -0.02357826010585877  │
+│ REIT - [AutoCorr: 2 Mo]   ┆ -0.009846686303700228 │
+│ REIT - [AutoCorr: 3 Mo]   ┆ 0.07571272329785225   │
+│ REIT - [AutoCorr: 4 Mo]   ┆ -0.06946233552981013  │
+│ REIT - [AutoCorr: 5 Mo]   ┆ 0.028732085988790977  │
+│ REIT - [AutoCorr: 6 Mo]   ┆ -0.07732488691585132  │
+│ REIT - [AutoCorr: 7 Mo]   ┆ -0.06908282967065524  │
+│ REIT - [AutoCorr: 8 Mo]   ┆ -0.12655015494967306  │
+│ REIT - [AutoCorr: 9 Mo]   ┆ -0.11374238863785563  │
+│ REIT - [AutoCorr: 10 Mo]  ┆ -0.013817878386141997 │
+│ REIT - [AutoCorr: 11 Mo]  ┆ 0.06233387488924861   │
+└───────────────────────────┴───────────────────────┘
+
+        - housePrice Vol: 0.01665732522618996, reit Vol: 0.0536474124316975
+
+    * SHARPE & CORRELATION:
+        - Index Sharpe-Ratio:    0.18625874378938545, Index Smoothed Sharpe-Ratio:    0.22861592957541121,    REIT Sharpe-Ratio:    0.06293407666072054
+        - Index TSX Correlation: 0.0980514003925253, Index Smoothed TSX Correlation: -0.09115342824946727, REIT TSX Correlation: 0.8918034476712351
+SENSITIVITY_B: COMPLETED Q6 - CHECK APPRAISAL BIAS!
+
+
+
+
+
+SENSITIVITY_B: BEGIN Q7 - ANALYZE FACTOR EXPOSURES!
+ * New Date-Range: 
+    > Start Date: 2021-01-01
+    > End   Date: 2023-12-01
+
+ * Impact of Date-Alignmnt: 
+shape: (5, 4)
+┌──────────────────────────┬───────────┬──────────┬─────────┐
+│ LAZYFRAME | column       ┆ numBefore ┆ numAfter ┆ numDiff │
+│ ---                      ┆ ---       ┆ ---      ┆ ---     │
+│ str                      ┆ i64       ┆ i64      ┆ i64     │
+╞══════════════════════════╪═══════════╪══════════╪═════════╡
+│ HOUSE-PRICE-INDEX | Date ┆ 36        ┆ 36       ┆ 0       │
+│ T-BILL | Date            ┆ 36        ┆ 36       ┆ 0       │
+│ REIT-INDEX | Date        ┆ 36        ┆ 36       ┆ 0       │
+│ TENYEARTREASURY | Date   ┆ 36        ┆ 36       ┆ 0       │
+│ S&P_TSX-COMPOSITE | Date ┆ 36        ┆ 36       ┆ 0       │
+└──────────────────────────┴───────────┴──────────┴─────────┘
+
+     * INDEX REGRESSION:
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:     Index_excessReturn   R-squared:                       0.154
+Model:                            OLS   Adj. R-squared:                  0.101
+Method:                 Least Squares   F-statistic:                     7.833
+Date:                Sat, 05 Dec 2026   Prob (F-statistic):            0.00170
+Time:                        13:46:31   Log-Likelihood:                 95.284
+No. Observations:                  35   AIC:                            -184.6
+Df Residuals:                      32   BIC:                            -179.9
+Df Model:                           2                                         
+Covariance Type:                  HAC                                         
+=============================================================================================
+                                coef    std err          t      P>|t|      [0.025      0.975]
+---------------------------------------------------------------------------------------------
+const                         0.0006      0.004      0.140      0.890      -0.008       0.010
+tsxComposite_excessReturn     0.1645      0.057      2.872      0.007       0.048       0.281
+tenYearTreasury               2.4031      0.703      3.416      0.002       0.970       3.836
+==============================================================================
+Omnibus:                        1.648   Durbin-Watson:                   0.575
+Prob(Omnibus):                  0.439   Jarque-Bera (JB):                1.080
+Skew:                          -0.064   Prob(JB):                        0.583
+Kurtosis:                       2.149   Cond. No.                         373.
+==============================================================================
+
+Notes:
+[1] Standard Errors are heteroscedasticity and autocorrelation robust (HAC) using 3 lags and without small sample correction
+ Tracking-Error: 0.016630364985928386, Info-Ratio: 0.03700248922904695
+
+
+     * REIT REGRESSION:
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:      REIT_excessReturn   R-squared:                       0.802
+Model:                            OLS   Adj. R-squared:                  0.790
+Method:                 Least Squares   F-statistic:                     124.9
+Date:                Sat, 05 Dec 2026   Prob (F-statistic):           7.61e-16
+Time:                        13:46:31   Log-Likelihood:                 81.459
+No. Observations:                  35   AIC:                            -156.9
+Df Residuals:                      32   BIC:                            -152.3
+Df Model:                           2                                         
+Covariance Type:                  HAC                                         
+=============================================================================================
+                                coef    std err          t      P>|t|      [0.025      0.975]
+---------------------------------------------------------------------------------------------
+const                        -0.0034      0.004     -0.805      0.427      -0.012       0.005
+tsxComposite_excessReturn     1.1532      0.089     12.907      0.000       0.971       1.335
+tenYearTreasury              -1.3591      1.753     -0.775      0.444      -4.929       2.211
+==============================================================================
+Omnibus:                        1.200   Durbin-Watson:                   2.095
+Prob(Omnibus):                  0.549   Jarque-Bera (JB):                0.912
+Skew:                           0.011   Prob(JB):                        0.634
+Kurtosis:                       2.209   Cond. No.                         373.
+==============================================================================
+
+Notes:
+[1] Standard Errors are heteroscedasticity and autocorrelation robust (HAC) using 3 lags and without small sample correction
+ Tracking-Error: 0.024685780382440427, Info-Ratio: -0.1397493436649458
+
+
+SENSITIVITY_B: COMPLETED Q7 - ANALYZE FACTOR EXPOSURES!
+
+
+
+
+
+SENSITIVITY_B: BEGIN Q8 - ANALYZE EQUITY LIFECYCLE!
+shape: (30, 3)
+┌────────────┬────────────────────┬──────────────────────┐
+│ Date       ┆ Age-Group          ┆ Total_Housing-Equity │
+│ ---        ┆ ---                ┆ ---                  │
+│ date       ┆ str                ┆ f64                  │
+╞════════════╪════════════════════╪══════════════════════╡
+│ 1999-01-01 ┆ 35 to 44 years     ┆ 281411               │
+│ 1999-01-01 ┆ 45 to 54 years     ┆ 343615               │
+│ 1999-01-01 ┆ 55 to 64 years     ┆ 247948               │
+│ 1999-01-01 ┆ 65 years and older ┆ 338382               │
+│ 1999-01-01 ┆ Under 35 years     ┆ 119350               │
+│ 2005-01-01 ┆ 35 to 44 years     ┆ 420549               │
+│ 2005-01-01 ┆ 45 to 54 years     ┆ 527767               │
+│ 2005-01-01 ┆ 55 to 64 years     ┆ 433957               │
+│ 2005-01-01 ┆ 65 years and older ┆ 518354               │
+│ 2005-01-01 ┆ Under 35 years     ┆ 145471               │
+│ 2012-01-01 ┆ 35 to 44 years     ┆ 500280               │
+│ 2012-01-01 ┆ 45 to 54 years     ┆ 784406               │
+│ 2012-01-01 ┆ 55 to 64 years     ┆ 770885               │
+│ 2012-01-01 ┆ 65 years and older ┆ 854970               │
+│ 2012-01-01 ┆ Under 35 years     ┆ 230510               │
+│ 2016-01-01 ┆ 35 to 44 years     ┆ 538418               │
+│ 2016-01-01 ┆ 45 to 54 years     ┆ 926606               │
+│ 2016-01-01 ┆ 55 to 64 years     ┆ 1019823              │
+│ 2016-01-01 ┆ 65 years and older ┆ 1180502              │
+│ 2016-01-01 ┆ Under 35 years     ┆ 272097               │
+│ 2019-01-01 ┆ 35 to 44 years     ┆ 576963               │
+│ 2019-01-01 ┆ 45 to 54 years     ┆ 921941               │
+│ 2019-01-01 ┆ 55 to 64 years     ┆ 1099165              │
+│ 2019-01-01 ┆ 65 years and older ┆ 1436916              │
+│ 2019-01-01 ┆ Under 35 years     ┆ 330204               │
+│ 2023-01-01 ┆ 35 to 44 years     ┆ 845569               │
+│ 2023-01-01 ┆ 45 to 54 years     ┆ 1097555              │
+│ 2023-01-01 ┆ 55 to 64 years     ┆ 1359715              │
+│ 2023-01-01 ┆ 65 years and older ┆ 1937974              │
+│ 2023-01-01 ┆ Under 35 years     ┆ 550310               │
+└────────────┴────────────────────┴──────────────────────┘
+
+SENSITIVITY_B: COMPLETED Q8 - ANALYZE EQUITY LIFECYCLE!
+
+
+
+
+
+SENSITIVITY_B: BEGIN Q9 - ANALYZE GROWTH!
+ * New Date-Range: 
+    > Start Date: 2021-01-01
+    > End   Date: 2023-12-01
+
+ * Impact of Date-Alignmnt: 
+shape: (3, 4)
+┌────────────────────────────────┬───────────┬──────────┬─────────┐
+│ LAZYFRAME | column             ┆ numBefore ┆ numAfter ┆ numDiff │
+│ ---                            ┆ ---       ┆ ---      ┆ ---     │
+│ str                            ┆ i64       ┆ i64      ┆ i64     │
+╞════════════════════════════════╪═══════════╪══════════╪═════════╡
+│ HOUSE-PRICE-INDEX | Date       ┆ 36        ┆ 36       ┆ 0       │
+│ AVERAGE-WEEKLY-EARNINGS | Date ┆ 36        ┆ 36       ┆ 0       │
+│ S&P_TSX-COMPOSITE | Date       ┆ 36        ┆ 36       ┆ 0       │
+└────────────────────────────────┴───────────┴──────────┴─────────┘
+
+     * housePrice-weeklyEarnings Correlation: -0.037813090339514535
+     * housePrice-tsxComposite   Correlation: 0.07368378052650974
+SENSITIVITY_B: COMPLETED Q9 - ANALYZE GROWTH!
+
+
+
+
+
+SENSITIVITY_B: BEGIN Q9 - ANALYZE LEVERAGE!
+ * New Date-Range: 
+    > Start Date: 2021-01-01
+    > End   Date: 2023-12-01
+
+ * Impact of Date-Alignmnt: 
+shape: (4, 4)
+┌──────────────────────────┬───────────┬──────────┬─────────┐
+│ LAZYFRAME | column       ┆ numBefore ┆ numAfter ┆ numDiff │
+│ ---                      ┆ ---       ┆ ---      ┆ ---     │
+│ str                      ┆ i64       ┆ i64      ┆ i64     │
+╞══════════════════════════╪═══════════╪══════════╪═════════╡
+│ HOUSE-PRICE-INDEX | Date ┆ 36        ┆ 36       ┆ 0       │
+│ T-BILL | Date            ┆ 36        ┆ 36       ┆ 0       │
+│ MORTGAGE-RATE | Date     ┆ 36        ┆ 36       ┆ 0       │
+│ REIT-INDEX | Date        ┆ 36        ┆ 36       ┆ 0       │
+└──────────────────────────┴───────────┴──────────┴─────────┘
+
+shape: (3, 4)
+┌───────────────┬──────────────────────┬─────────────────────┬─────────────────────┐
+│ Asset         ┆ Mean                 ┆ Volatility          ┆ Sharpe-Ratio        │
+│ ---           ┆ ---                  ┆ ---                 ┆ ---                 │
+│ str           ┆ f64                  ┆ f64                 ┆ f64                 │
+╞═══════════════╪══════════════════════╪═════════════════════╪═════════════════════╡
+│ Index         ┆ 0.005204613496743056 ┆ 0.01665732522618996 ┆ 0.18625874378938542 │
+│ Index_Levered ┆ 0.010529185484725916 ┆ 0.08566553373510541 ┆ 0.09926528286011149 │
+│ REIT          ┆ 0.005325081809714793 ┆ 0.0536474124316975  ┆ 0.06293407666072054 │
+└───────────────┴──────────────────────┴─────────────────────┴─────────────────────┘
+
+SENSITIVITY_B: COMPLETED - ANALYZE LEVERAGE!
+
+
+
+
+
+SENSITIVITY_C: BEGIN Q5 - ANALYZE HEDGES!
+ * New Date-Range: 
+    > Start Date: 2023-02-01
+    > End   Date: 2026-10-01
+
+ * Impact of Date-Alignmnt: 
+shape: (4, 4)
+┌──────────────────────────┬───────────┬──────────┬─────────┐
+│ LAZYFRAME | column       ┆ numBefore ┆ numAfter ┆ numDiff │
+│ ---                      ┆ ---       ┆ ---      ┆ ---     │
+│ str                      ┆ i64       ┆ i64      ┆ i64     │
+╞══════════════════════════╪═══════════╪══════════╪═════════╡
+│ REAL-RETURN-BOND | Date  ┆ 47        ┆ 45       ┆ 2       │
+│ T-BILL | Date            ┆ 46        ┆ 45       ┆ 1       │
+│ CPI | Date               ┆ 45        ┆ 45       ┆ 0       │
+│ HOUSE-PRICE-INDEX | Date ┆ 45        ┆ 45       ┆ 0       │
+└──────────────────────────┴───────────┴──────────┴─────────┘
+
+    * INDEX VS. CPI
+        - CPI Correlation: 0.47362116049365055
+        - housePrice Mean: 0.00045193912925790727, cpi Mean: 0.0022349683877059463
+
+    * T-BILL VS. CPI
+        - CPI Correlation: -0.022752517160655825
+        - tBill Mean:      0.002949810606060606, cpi Mean: 0.0022349683877059463
+
+    * REAL-RETURN VS. CPI
+        - CPI Correlation: -0.032789495938800324
+        - realReturn Mean: 0.0029067999219588923, cpi Mean: 0.0022349683877059463
+SENSITIVITY_C: COMPLETED Q5 - ANALYZE HEDGES!
+
+
+
+
+
+SENSITIVITY_C: BEGIN Q6 - CHECK APPRAISAL BIAS!
+ * New Date-Range: 
+    > Start Date: 2023-02-01
+    > End   Date: 2026-10-01
+
+ * Impact of Date-Alignmnt: 
+shape: (4, 4)
+┌──────────────────────────┬───────────┬──────────┬─────────┐
+│ LAZYFRAME | column       ┆ numBefore ┆ numAfter ┆ numDiff │
+│ ---                      ┆ ---       ┆ ---      ┆ ---     │
+│ str                      ┆ i64       ┆ i64      ┆ i64     │
+╞══════════════════════════╪═══════════╪══════════╪═════════╡
+│ T-BILL | Date            ┆ 46        ┆ 45       ┆ 1       │
+│ S&P_TSX-COMPOSITE | Date ┆ 45        ┆ 45       ┆ 0       │
+│ REIT-INDEX | Date        ┆ 45        ┆ 45       ┆ 0       │
+│ HOUSE-PRICE-INDEX | Date ┆ 45        ┆ 45       ┆ 0       │
+└──────────────────────────┴───────────┴──────────┴─────────┘
+
+    * AUTOCORRELATION CALCULATIONS:
+shape: (22, 2)
+┌───────────────────────────┬───────────────────────┐
+│ Columns                   ┆ Autocorrelation       │
+│ ---                       ┆ ---                   │
+│ str                       ┆ f64                   │
+╞═══════════════════════════╪═══════════════════════╡
+│ Index - [AutoCorr: 1 Mo]  ┆ 0.6925812146614945    │
+│ Index - [AutoCorr: 2 Mo]  ┆ 0.3476577817616016    │
+│ Index - [AutoCorr: 3 Mo]  ┆ 0.03588606537246558   │
+│ Index - [AutoCorr: 4 Mo]  ┆ -0.29346729601549243  │
+│ Index - [AutoCorr: 5 Mo]  ┆ -0.5740184103558933   │
+│ Index - [AutoCorr: 6 Mo]  ┆ -0.6426308889216852   │
+│ Index - [AutoCorr: 7 Mo]  ┆ -0.3132502560809709   │
+│ Index - [AutoCorr: 8 Mo]  ┆ 0.04503075712378648   │
+│ Index - [AutoCorr: 9 Mo]  ┆ 0.3144248785517723    │
+│ Index - [AutoCorr: 10 Mo] ┆ 0.5024368023027289    │
+│ Index - [AutoCorr: 11 Mo] ┆ 0.6468181340488482    │
+│ REIT - [AutoCorr: 1 Mo]   ┆ 0.08634720382387302   │
+│ REIT - [AutoCorr: 2 Mo]   ┆ -0.10661249356100254  │
+│ REIT - [AutoCorr: 3 Mo]   ┆ -0.2372319400493591   │
+│ REIT - [AutoCorr: 4 Mo]   ┆ -0.1811401060382506   │
+│ REIT - [AutoCorr: 5 Mo]   ┆ -0.11978301292168358  │
+│ REIT - [AutoCorr: 6 Mo]   ┆ 0.07498542598037261   │
+│ REIT - [AutoCorr: 7 Mo]   ┆ -0.034172968118947766 │
+│ REIT - [AutoCorr: 8 Mo]   ┆ 0.29225674480250974   │
+│ REIT - [AutoCorr: 9 Mo]   ┆ 0.05106087450556074   │
+│ REIT - [AutoCorr: 10 Mo]  ┆ -0.11321983690321598  │
+│ REIT - [AutoCorr: 11 Mo]  ┆ -0.07286322082429136  │
+└───────────────────────────┴───────────────────────┘
+
+        - housePrice Vol: 0.010044326849785646, reit Vol: 0.044180189852190715
+
+    * SHARPE & CORRELATION:
+        - Index Sharpe-Ratio:    -0.25557341533865113, Index Smoothed Sharpe-Ratio:    -0.31502982988753786,    REIT Sharpe-Ratio:    -0.024415136564149998
+        - Index TSX Correlation: -0.08932788906713865, Index Smoothed TSX Correlation: -0.20266771628712826, REIT TSX Correlation: 0.6295619821489984
+SENSITIVITY_C: COMPLETED Q6 - CHECK APPRAISAL BIAS!
+
+
+
+
+
+SENSITIVITY_C: BEGIN Q7 - ANALYZE FACTOR EXPOSURES!
+ * New Date-Range: 
+    > Start Date: 2023-02-01
+    > End   Date: 2026-10-01
+
+ * Impact of Date-Alignmnt: 
+shape: (5, 4)
+┌──────────────────────────┬───────────┬──────────┬─────────┐
+│ LAZYFRAME | column       ┆ numBefore ┆ numAfter ┆ numDiff │
+│ ---                      ┆ ---       ┆ ---      ┆ ---     │
+│ str                      ┆ i64       ┆ i64      ┆ i64     │
+╞══════════════════════════╪═══════════╪══════════╪═════════╡
+│ TENYEARTREASURY | Date   ┆ 46        ┆ 45       ┆ 1       │
+│ T-BILL | Date            ┆ 46        ┆ 45       ┆ 1       │
+│ S&P_TSX-COMPOSITE | Date ┆ 45        ┆ 45       ┆ 0       │
+│ REIT-INDEX | Date        ┆ 45        ┆ 45       ┆ 0       │
+│ HOUSE-PRICE-INDEX | Date ┆ 45        ┆ 45       ┆ 0       │
+└──────────────────────────┴───────────┴──────────┴─────────┘
+
+     * INDEX REGRESSION:
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:     Index_excessReturn   R-squared:                       0.030
+Model:                            OLS   Adj. R-squared:                 -0.017
+Method:                 Least Squares   F-statistic:                     1.134
+Date:                Sat, 05 Dec 2026   Prob (F-statistic):              0.332
+Time:                        13:46:33   Log-Likelihood:                 142.39
+No. Observations:                  44   AIC:                            -278.8
+Df Residuals:                      41   BIC:                            -273.4
+Df Model:                           2                                         
+Covariance Type:                  HAC                                         
+=============================================================================================
+                                coef    std err          t      P>|t|      [0.025      0.975]
+---------------------------------------------------------------------------------------------
+const                        -0.0026      0.002     -1.122      0.269      -0.007       0.002
+tsxComposite_excessReturn    -0.0002      0.042     -0.005      0.996      -0.084       0.084
+tenYearTreasury               0.7330      0.521      1.406      0.167      -0.320       1.786
+==============================================================================
+Omnibus:                        1.320   Durbin-Watson:                   0.687
+Prob(Omnibus):                  0.517   Jarque-Bera (JB):                1.211
+Skew:                           0.385   Prob(JB):                        0.546
+Kurtosis:                       2.739   Cond. No.                         506.
+==============================================================================
+
+Notes:
+[1] Standard Errors are heteroscedasticity and autocorrelation robust (HAC) using 3 lags and without small sample correction
+ Tracking-Error: 0.009855586710811408, Info-Ratio: -0.261635009018179
+
+
+     * REIT REGRESSION:
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:      REIT_excessReturn   R-squared:                       0.434
+Model:                            OLS   Adj. R-squared:                  0.406
+Method:                 Least Squares   F-statistic:                     19.15
+Date:                Sat, 05 Dec 2026   Prob (F-statistic):           1.34e-06
+Time:                        13:46:33   Log-Likelihood:                 87.782
+No. Observations:                  44   AIC:                            -169.6
+Df Residuals:                      41   BIC:                            -164.2
+Df Model:                           2                                         
+Covariance Type:                  HAC                                         
+=============================================================================================
+                                coef    std err          t      P>|t|      [0.025      0.975]
+---------------------------------------------------------------------------------------------
+const                        -0.0100      0.005     -1.980      0.054      -0.020       0.000
+tsxComposite_excessReturn     0.7342      0.169      4.345      0.000       0.393       1.075
+tenYearTreasury              -4.1789      3.011     -1.388      0.173     -10.259       1.901
+==============================================================================
+Omnibus:                        0.144   Durbin-Watson:                   1.725
+Prob(Omnibus):                  0.931   Jarque-Bera (JB):                0.268
+Skew:                          -0.122   Prob(JB):                        0.875
+Kurtosis:                       2.706   Cond. No.                         506.
+==============================================================================
+
+Notes:
+[1] Standard Errors are heteroscedasticity and autocorrelation robust (HAC) using 3 lags and without small sample correction
+ Tracking-Error: 0.03409249956042129, Info-Ratio: -0.2930501307169457
+
+
+SENSITIVITY_C: COMPLETED Q7 - ANALYZE FACTOR EXPOSURES!
+
+
+
+
+
+SENSITIVITY_C: BEGIN Q8 - ANALYZE EQUITY LIFECYCLE!
+shape: (30, 3)
+┌────────────┬────────────────────┬──────────────────────┐
+│ Date       ┆ Age-Group          ┆ Total_Housing-Equity │
+│ ---        ┆ ---                ┆ ---                  │
+│ date       ┆ str                ┆ f64                  │
+╞════════════╪════════════════════╪══════════════════════╡
+│ 1999-01-01 ┆ 35 to 44 years     ┆ 281411               │
+│ 1999-01-01 ┆ 45 to 54 years     ┆ 343615               │
+│ 1999-01-01 ┆ 55 to 64 years     ┆ 247948               │
+│ 1999-01-01 ┆ 65 years and older ┆ 338382               │
+│ 1999-01-01 ┆ Under 35 years     ┆ 119350               │
+│ 2005-01-01 ┆ 35 to 44 years     ┆ 420549               │
+│ 2005-01-01 ┆ 45 to 54 years     ┆ 527767               │
+│ 2005-01-01 ┆ 55 to 64 years     ┆ 433957               │
+│ 2005-01-01 ┆ 65 years and older ┆ 518354               │
+│ 2005-01-01 ┆ Under 35 years     ┆ 145471               │
+│ 2012-01-01 ┆ 35 to 44 years     ┆ 500280               │
+│ 2012-01-01 ┆ 45 to 54 years     ┆ 784406               │
+│ 2012-01-01 ┆ 55 to 64 years     ┆ 770885               │
+│ 2012-01-01 ┆ 65 years and older ┆ 854970               │
+│ 2012-01-01 ┆ Under 35 years     ┆ 230510               │
+│ 2016-01-01 ┆ 35 to 44 years     ┆ 538418               │
+│ 2016-01-01 ┆ 45 to 54 years     ┆ 926606               │
+│ 2016-01-01 ┆ 55 to 64 years     ┆ 1019823              │
+│ 2016-01-01 ┆ 65 years and older ┆ 1180502              │
+│ 2016-01-01 ┆ Under 35 years     ┆ 272097               │
+│ 2019-01-01 ┆ 35 to 44 years     ┆ 576963               │
+│ 2019-01-01 ┆ 45 to 54 years     ┆ 921941               │
+│ 2019-01-01 ┆ 55 to 64 years     ┆ 1099165              │
+│ 2019-01-01 ┆ 65 years and older ┆ 1436916              │
+│ 2019-01-01 ┆ Under 35 years     ┆ 330204               │
+│ 2023-01-01 ┆ 35 to 44 years     ┆ 845569               │
+│ 2023-01-01 ┆ 45 to 54 years     ┆ 1097555              │
+│ 2023-01-01 ┆ 55 to 64 years     ┆ 1359715              │
+│ 2023-01-01 ┆ 65 years and older ┆ 1937974              │
+│ 2023-01-01 ┆ Under 35 years     ┆ 550310               │
+└────────────┴────────────────────┴──────────────────────┘
+
+SENSITIVITY_C: COMPLETED Q8 - ANALYZE EQUITY LIFECYCLE!
+
+
+
+
+
+SENSITIVITY_C: BEGIN Q9 - ANALYZE GROWTH!
+ * New Date-Range: 
+    > Start Date: 2023-02-01
+    > End   Date: 2026-09-01
+
+ * Impact of Date-Alignmnt: 
+shape: (3, 4)
+┌────────────────────────────────┬───────────┬──────────┬─────────┐
+│ LAZYFRAME | column             ┆ numBefore ┆ numAfter ┆ numDiff │
+│ ---                            ┆ ---       ┆ ---      ┆ ---     │
+│ str                            ┆ i64       ┆ i64      ┆ i64     │
+╞════════════════════════════════╪═══════════╪══════════╪═════════╡
+│ S&P_TSX-COMPOSITE | Date       ┆ 45        ┆ 44       ┆ 1       │
+│ HOUSE-PRICE-INDEX | Date       ┆ 45        ┆ 44       ┆ 1       │
+│ AVERAGE-WEEKLY-EARNINGS | Date ┆ 44        ┆ 44       ┆ 0       │
+└────────────────────────────────┴───────────┴──────────┴─────────┘
+
+     * housePrice-weeklyEarnings Correlation: 0.13415319588133517
+     * housePrice-tsxComposite   Correlation: -0.0912220711347192
+SENSITIVITY_C: COMPLETED Q9 - ANALYZE GROWTH!
+
+
+
+
+
+SENSITIVITY_C: BEGIN Q9 - ANALYZE LEVERAGE!
+ * New Date-Range: 
+    > Start Date: 2023-02-01
+    > End   Date: 2026-10-01
+
+ * Impact of Date-Alignmnt: 
+shape: (4, 4)
+┌──────────────────────────┬───────────┬──────────┬─────────┐
+│ LAZYFRAME | column       ┆ numBefore ┆ numAfter ┆ numDiff │
+│ ---                      ┆ ---       ┆ ---      ┆ ---     │
+│ str                      ┆ i64       ┆ i64      ┆ i64     │
+╞══════════════════════════╪═══════════╪══════════╪═════════╡
+│ T-BILL | Date            ┆ 46        ┆ 45       ┆ 1       │
+│ MORTGAGE-RATE | Date     ┆ 45        ┆ 45       ┆ 0       │
+│ REIT-INDEX | Date        ┆ 45        ┆ 45       ┆ 0       │
+│ HOUSE-PRICE-INDEX | Date ┆ 45        ┆ 45       ┆ 0       │
+└──────────────────────────┴───────────┴──────────┴─────────┘
+
+shape: (3, 4)
+┌───────────────┬───────────────────────┬──────────────────────┬───────────────────────┐
+│ Asset         ┆ Mean                  ┆ Volatility           ┆ Sharpe-Ratio          │
+│ ---           ┆ ---                   ┆ ---                  ┆ ---                   │
+│ str           ┆ f64                   ┆ f64                  ┆ f64                   │
+╞═══════════════╪═══════════════════════╪══════════════════════╪═══════════════════════╡
+│ Index         ┆ 0.0004519391292579066 ┆ 0.010044326849785647 ┆ -0.25557341533865113  │
+│ Index_Levered ┆ -0.016014369172754075 ┆ 0.04992060764441179  ┆ -0.38200894209617464  │
+│ REIT          ┆ 0.0018696880390316833 ┆ 0.04418018985219072  ┆ -0.024415136564149998 │
+└───────────────┴───────────────────────┴──────────────────────┴───────────────────────┘
+
+SENSITIVITY_C: COMPLETED - ANALYZE LEVERAGE!
+
+
+
+
+
